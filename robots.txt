@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://y01038105834-coder.github.io/dongnejuryuwang/sitemap.xml
