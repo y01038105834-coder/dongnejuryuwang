@@ -23,11 +23,15 @@
   <script>
     (function(){
       var map = { top: '', why: '#why', steps: '#steps', apply: '#apply' };
-      var key = (location.hash || '#top').slice(1);
-      var target = map.hasOwnProperty(key) ? map[key] : '';
       var f = document.getElementById('vp');
-      if (target) {
-        f.src = './index.html' + target;
+      var h = (location.hash || '#top').slice(1);
+      if (/^y\d+$/.test(h)) {
+        var y = parseInt(h.slice(1), 10);
+        f.addEventListener('load', function(){ try{ f.contentWindow.scrollTo(0, y); }catch(e){} });
+        f.src = './index.html?preview=1';
+      } else {
+        var target = map.hasOwnProperty(h) ? map[h] : '';
+        if (target) f.src = './index.html' + target;
       }
     })();
   </script>
